@@ -2,16 +2,23 @@ const $ = id => document.getElementById(id);
 
 /* 서랍 메뉴 */
 const burger = $('burger'), drawer = $('drawer'), scrim = $('scrim');
+const behind = [document.querySelector('.head'), $('main'), document.querySelector('.foot'), $('mcta')];
 function setMenu(open) {
   drawer.hidden = scrim.hidden = !open;
+  behind.forEach(el => { el.inert = open; });
   document.body.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', String(open));
   if (open) drawer.querySelector('nav a').focus();
 }
 burger.onclick = () => setMenu(true);
 $('closeBtn').onclick = () => { setMenu(false); burger.focus(); };
-scrim.onclick = () => setMenu(false);
-drawer.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+scrim.onclick = () => { setMenu(false); burger.focus(); };
+/* 메뉴에서 고른 곳으로 초점도 함께 옮긴다 */
+drawer.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+  setMenu(false);
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) { t.setAttribute('tabindex', '-1'); setTimeout(() => t.focus({ preventScroll: true }), 0); }
+}));
 document.addEventListener('keydown', e => {
   if (drawer.hidden) return;
   if (e.key === 'Escape') { setMenu(false); burger.focus(); }
@@ -73,17 +80,32 @@ if (io) {
 
 /* 상담 문의 → /api/inquiry (Supabase 저장, 기존과 동일) */
 const form = $('inq'), fields = form.querySelector('fieldset'), formMsg = $('formMsg');
+let sending = false;
+fields.disabled = false; // 스크립트가 준비된 뒤에만 보낼 수 있다 (주소창에 개인정보가 붙지 않도록)
+function say(text) { formMsg.textContent = text; formMsg.focus({ preventScroll: true }); formMsg.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+form.addEventListener('invalid', () => { formMsg.textContent = ''; }, true);
+const LABELS = { name: '성함', contact: '연락처', item: '원하는 가구', message: '문의 내용', consent: '개인정보 저장 동의' };
+const ASK = { name: '성함을', contact: '연락처를', message: '문의 내용을' };
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (fields.disabled) return;
+  if (sending) return;
   const data = Object.fromEntries(new FormData(form));
   data.consent = form.elements.consent.checked;
-  fields.disabled = true; formMsg.textContent = '보내는 중입니다.';
+  for (const k of ['name', 'contact', 'message']) data[k] = (data[k] || '').trim();
+  const empty = ['name', 'contact', 'message'].find(k => !data[k]);
+  if (empty) { form.elements[empty].focus(); formMsg.textContent = ASK[empty] + ' 입력해 주세요.'; return; }
+  if (data.contact.length < 3) { form.elements.contact.focus(); formMsg.textContent = '연락처를 3자 이상 입력해 주세요.'; return; }
+  sending = true; fields.disabled = true; formMsg.textContent = '보내는 중입니다.';
   try {
     const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    if (res.status === 400) {
+      const err = (await res.json().catch(() => ({}))).error;
+      say((LABELS[err] ? LABELS[err] + ' 칸을 ' : '입력한 내용을 ') + '확인해 주세요. 입력한 내용은 그대로 있습니다.');
+      return;
+    }
     if (!res.ok) throw new Error(res.status);
-    form.reset(); formMsg.textContent = '문의가 접수되었습니다. 고맙습니다.';
+    form.reset(); say('문의가 접수되었습니다. 고맙습니다.');
   } catch {
-    formMsg.textContent = '보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.';
-  } finally { fields.disabled = false; }
+    say('보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.');
+  } finally { sending = false; fields.disabled = false; }
 });

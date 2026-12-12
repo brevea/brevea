@@ -28,7 +28,7 @@
 </header>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="메뉴" hidden>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴" hidden>
   <button class="ico close" id="closeBtn" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <nav>
     <a href="#collection">Furniture<span>가구 구상</span></a>
@@ -47,6 +47,8 @@
   <div class="hero-copy">
     <p class="en">BREVÉA · WOOD STUDIO</p>
     <h1 id="hero-title">고양이와 사람이<br>함께 쓰는 나무 가구</h1>
+    <p class="hero-sub">고양이의 하루를 먼저 생각하고, 사람의 집에도 조용히 어울리도록. <br>놓을 자리와 고양이 이야기를 듣고 한 점씩 구상합니다.</p>
+    <div class="hero-cta"><a class="btn" href="#contact">상담 문의하기</a><a class="btn line" href="#collection">가구 구상 보기</a></div>
   </div>
   <span class="tag">AI로 제작한 가구 콘셉트 이미지</span>
 </section>
@@ -117,7 +119,7 @@
     <p class="en c">CONTACT</p>
     <h2 id="contact-title" class="c">상담 문의</h2>
     <p class="sub c">가구와 공간 이야기를 남겨 주세요.<br>지금은 연습용 홈페이지입니다. 실제 성함과 연락처 대신 가상의 내용을 넣어 주세요.</p>
-    <form id="inq" autocomplete="off"><fieldset>
+    <form id="inq" method="post" action="/api/inquiry" autocomplete="off"><fieldset disabled>
       <div class="row2">
         <label>성함<input name="name" required maxlength="60"></label>
         <label>연락처<input name="contact" required minlength="3" maxlength="120" placeholder="전화번호 또는 이메일"></label>
@@ -125,9 +127,9 @@
       <label>원하는 가구<select name="item" id="item"><option>상담 후 결정</option></select></label>
       <label>문의 내용<textarea name="message" required maxlength="2000" rows="5" placeholder="고양이와 공간 이야기를 들려주세요."></textarea></label>
       <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1"></label></div>
-      <label class="agree"><input type="checkbox" name="consent" required>성함, 연락처, 문의 내용이 상담 문의 확인을 위해 저장되는 것에 동의합니다.</label>
+      <label class="agree"><input type="checkbox" name="consent" required>성함, 연락처, 원하는 가구, 문의 내용이 상담 답변을 위해 저장되는 것에 동의합니다. 동의하지 않으면 문의를 보낼 수 없습니다.</label>
       <button type="submit">문의 보내기</button>
-    </fieldset><p id="formMsg" role="status"></p></form>
+    </fieldset><p id="formMsg" role="status" tabindex="-1"></p><noscript><p>이 문의 양식은 자바스크립트가 켜져 있어야 보낼 수 있습니다.</p></noscript></form>
   </div>
 </section>
 </main>
