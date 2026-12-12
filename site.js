@@ -30,3 +30,18 @@ for(const w of window.BREVEA_WORKS){
  const p=document.createElement('p');p.textContent=[w.이름,w.나무,w.날짜,w.설명].filter(Boolean).join(' · ');$('works').append(p);
 }
 if(!$('works').childElementCount)$('works').textContent='첫 제작 기록을 준비하고 있습니다.';
+const form=$('inq'),fields=form.querySelector('fieldset'),formMsg=$('formMsg');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(fields.disabled)return;
+ const data=Object.fromEntries(new FormData(form));
+ data.consent=form.elements.consent.checked;
+ fields.disabled=true;formMsg.textContent='보내는 중입니다.';
+ try{
+  const res=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!res.ok)throw new Error(res.status);
+  form.reset();formMsg.textContent='문의가 접수되었습니다. 고맙습니다.';
+ }catch{
+  formMsg.textContent='보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.';
+ }finally{fields.disabled=false}
+});
