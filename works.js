@@ -1,0 +1,1 @@
+window.BREVEA_WORKS = [];

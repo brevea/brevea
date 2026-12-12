@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="고양이와 사람이 함께 쓰는 나무 가구, 브레베아의 가구 구상과 맞춤 상담 안내">
+<title>BREVÉA — 고양이와 사람이 함께 쓰는 나무 가구</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="works.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top" aria-label="브레베아 처음으로"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M5 39V6l10 7q5-2 10 0L35 6v14q0 9-9 9H15v10h22q9 0 6-10M14 20h1m10 0h1M5 39h10"/></svg>BREVÉA</a>
+<nav id="links"><a href="#collection">가구</a><a href="#story">브레베아 이야기</a><a href="#journal">작업 일지</a><a href="#guide">주문 안내</a></nav>
+<a class="contact" href="#contact">상담 문의 <span>↗</span></a>
+<button class="menu" aria-controls="links" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+</header>
+<main>
+<section class="hero">
+<div><small>BREVÉA &nbsp; / &nbsp; WOOD STUDIO</small>
+<h1>고양이와 사람이<br>함께 쓰는 나무 가구</h1>
+<a class="more" href="#collection">가구 둘러보기 <span>↓</span></a></div>
+<aside>AI로 제작한 가구 콘셉트 이미지</aside>
+</section>
+<section class="wrap" id="collection">
+<small>FURNITURE</small>
+<div class="row"><h2>고양이의 하루를 따라</h2><div class="buttons"><button id="prev" aria-label="이전 가구">←</button><button id="next" aria-label="다음 가구">→</button></div></div>
+<p>오르고, 숨고, 기대어 잠드는 자리를 그려 봅니다. 아래는 제작 전 구상안입니다.</p>
+<div id="cards" tabindex="0" aria-label="가구 구상안 목록"></div>
+</section>
+<section class="split brown" id="story">
+<div><small>OUR STORY</small><h2>브레베아 이야기</h2></div>
+<div><h3>창가에 놓인 벤치 하나가<br>서로 다른 두 자리가 됩니다.</h3><p>아침에는 고양이가 햇볕을 쬐는 전망대, 저녁에는 사람이 책을 펼치는 자리. 브레베아는 고양이와 사는 집의 작은 습관에서 나무 가구의 모양을 찾습니다.</p><p>어디로 뛰어오르는지, 낯선 소리에 어디로 숨는지 살핍니다. 그 길을 막지 않으면서 사람의 일상에도 자연스럽게 어울리는 가구를 구상합니다.</p></div>
+</section>
+<section class="split" id="journal">
+<div><small>STUDIO JOURNAL</small><h2>작업 일지</h2></div>
+<div><details open><summary>낮은 벤치를 구상하며</summary><p>창틀과 바닥 사이를 먼저 재고, 고양이가 평소에 편하게 오르는 높이와 비교합니다. 한 번에 닿기 어렵다면 옆에 작은 디딤판을 두는 방법도 있습니다.</p></details>
+<details><summary>숨는 자리에도 필요한 여백</summary><p>몸을 돌리고 길게 기지개를 켜는 데 필요한 폭은 고양이마다 다릅니다. 자주 누워 있는 방석의 크기를 기준으로 내부 공간을 가늠합니다.</p></details>
+<details><summary>만든 가구 기록</summary><div id="works"></div></details></div>
+</section>
+<section class="split sand" id="guide">
+<div><small>ORDER GUIDE</small><h2>주문 안내</h2></div>
+<div><h3>상담 전에 준비해 주세요</h3>
+<ol><li>가구를 놓을 곳의 폭과 깊이, 창턱 높이를 재 주세요.</li><li>고양이의 나이와 즐겨 머무는 곳을 적어 주세요.</li><li>원하는 쓰임과 크기를 바탕으로 제작 가능 여부와 견적을 상담합니다.</li></ol>
+<details><summary>사진과 같은 가구를 구매할 수 있나요?</summary><p>첫 화면은 아이디어를 보여 드리는 이미지입니다. 현재 판매 중인 완제품이나 납품 사진이 아닙니다.</p></details>
+<details><summary>가격과 제작 기간은 어떻게 정해지나요?</summary><p>크기, 목재, 마감과 설치 조건에 따라 달라집니다. 제작 가능 여부를 확인한 다음 금액과 일정을 정합니다.</p></details></div>
+</section>
+<section class="split" id="contact">
+<div><small>CONTACT</small><h2>상담 문의</h2><p>온라인 문의 접수를 준비하고 있습니다.<br>현재 입력한 내용은 전송되거나 저장되지 않습니다.</p></div>
+<form id="inq" autocomplete="off"><fieldset disabled>
+<label>성함<input name="name" required maxlength="60"></label>
+<label>연락처<input name="contact" required maxlength="120" placeholder="전화번호 또는 이메일"></label>
+<label>원하는 가구<select name="item" id="item"><option>상담 후 결정</option></select></label>
+<label>문의 내용<textarea name="message" required maxlength="2000" rows="4" placeholder="고양이와 공간 이야기를 들려주세요."></textarea></label>
+<button type="button">접수 준비 중</button></fieldset></form>
+</section>
+</main>
+<footer><a class="brand" href="#top">BREVÉA</a><a href="#top">맨 위로 ↑</a></footer>
+</body></html>

@@ -1,0 +1,16 @@
+.env
+.env.*
+*.env
+node_modules/
+.vercel/
+.next/
+dist/
+build/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+*.log
+.DS_Store
+Thumbs.db
