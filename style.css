@@ -32,7 +32,7 @@ h2{font-size:clamp(26px,2.6vw,36px);margin-top:10px}
 .ico{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .ico svg{width:22px;height:22px}
 svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
-.brand{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--en);letter-spacing:.2em;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 0;font:400 20px/1 var(--en);letter-spacing:.2em;color:var(--ink)}
 .brand svg{width:26px;stroke-width:2}
 .right{justify-self:end;display:flex;align-items:center;gap:4px}
 .right .txt{font-size:14px;color:var(--ink);margin-right:4px;padding:10px 4px}
@@ -41,7 +41,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-
 /* 서랍 메뉴 */
 .scrim{position:fixed;inset:0;background:rgba(40,37,32,.35);z-index:60}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,86vw);background:var(--bg);z-index:61;padding:20px 32px;display:flex;flex-direction:column;overflow:auto;box-shadow:0 0 40px rgba(0,0,0,.12)}
-.drawer .close{margin-left:-10px;flex:none}
+.drawer .close{margin-left:-10px;flex:none;position:sticky;top:-20px;background:var(--bg);z-index:1}
 .drawer nav{margin-top:24px}
 .drawer nav a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font:400 19px var(--en);letter-spacing:.06em;color:var(--ink)}
 .drawer nav a span{font:300 14px var(--ko);color:var(--mute);letter-spacing:0}
@@ -131,6 +131,7 @@ fieldset button{justify-self:start;background:var(--ink);color:#fff;font-size:15
 fieldset button:hover{background:var(--walnut)}
 fieldset[disabled]{opacity:.6}
 fieldset[disabled] button{cursor:default}
+.jsnote{margin-top:12px;font-size:15px;color:var(--ink)}
 #formMsg{margin-top:16px;font-size:15px;min-height:24px;color:var(--ink)}
 
 /* 바닥글 */

@@ -82,7 +82,12 @@ if (io) {
 const form = $('inq'), fields = form.querySelector('fieldset'), formMsg = $('formMsg');
 let sending = false;
 fields.disabled = false; // 스크립트가 준비된 뒤에만 보낼 수 있다 (주소창에 개인정보가 붙지 않도록)
-function say(text) { formMsg.textContent = text; formMsg.focus({ preventScroll: true }); formMsg.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+$('jsnote').hidden = true;
+function say(text, field) {
+  formMsg.textContent = text;
+  (field || formMsg).focus({ preventScroll: true });
+  formMsg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
 form.addEventListener('invalid', () => { formMsg.textContent = ''; }, true);
 const LABELS = { name: '성함', contact: '연락처', item: '원하는 가구', message: '문의 내용', consent: '개인정보 저장 동의' };
 const ASK = { name: '성함을', contact: '연락처를', message: '문의 내용을' };
@@ -93,8 +98,8 @@ form.addEventListener('submit', async e => {
   data.consent = form.elements.consent.checked;
   for (const k of ['name', 'contact', 'message']) data[k] = (data[k] || '').trim();
   const empty = ['name', 'contact', 'message'].find(k => !data[k]);
-  if (empty) { form.elements[empty].focus(); formMsg.textContent = ASK[empty] + ' 입력해 주세요.'; return; }
-  if (data.contact.length < 3) { form.elements.contact.focus(); formMsg.textContent = '연락처를 3자 이상 입력해 주세요.'; return; }
+  if (empty) { say(ASK[empty] + ' 입력해 주세요.', form.elements[empty]); return; }
+  if (data.contact.length < 3) { say('연락처를 3자 이상 입력해 주세요.', form.elements.contact); return; }
   sending = true; fields.disabled = true; formMsg.textContent = '보내는 중입니다.';
   try {
     const res = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
