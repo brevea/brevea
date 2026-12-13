@@ -155,7 +155,9 @@ fieldset[disabled] button{cursor:default}
 .sw.walnut{background:repeating-linear-gradient(90deg,#6a4b36 0 5px,#56392a 5px 7px)}
 .guide li{padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
 .guide li:last-child{border-bottom:0}
-.guide li b{display:inline-block;min-width:5em}
+.guide li{display:grid;grid-template-columns:5em 1fr;gap:8px}
+.woods .hint,.guide .hint{font-size:13px;color:var(--mute);line-height:1.7}
+.path:focus-visible{outline:3px solid #fffaf1;outline-offset:3px;box-shadow:0 0 0 6px rgba(35,22,12,.6)}
 
 .badge{margin-top:18px}
 .badge span{display:inline-block;font-size:13px;color:var(--ink);border:1px solid var(--ink);padding:1px 12px}

@@ -51,7 +51,7 @@
     <p class="hero-sub">고양이의 하루를 먼저 생각하고, 사람의 집에도 조용히 어울리도록. <br>놓을 자리와 고양이 이야기를 듣고 한 점씩 구상합니다.</p>
     <div class="paths">
       <a class="path" href="#order"><b>가상 주문 체험</b><span>연습용 · 결제 없음. 가구를 골라 주문 과정을 미리 해 봅니다.</span></a>
-      <a class="path line" href="#contact"><b>상담 문의</b><span>가구와 공간 이야기를 남겨 주세요.</span></a>
+      <a class="path line" href="#contact"><b>상담 문의</b><span>연습용 · 가상의 내용으로 가구와 공간 이야기를 남겨 주세요.</span></a>
     </div>
   </div>
   <span class="tag">AI로 제작한 가구 콘셉트 이미지</span>
@@ -109,7 +109,18 @@
         <p class="stepline"><span class="hp">진행 단계: </span><b aria-current="step">1 주문서 쓰기<span class="hp"> (현재 단계)</span></b><span>2 확인</span><span>3 접수</span></p>
         <div class="grid-f">
           <label>가구<select name="product" id="oProduct" required></select></label>
-          <label>나무<select name="wood" id="oWood" aria-describedby="woodNote"><option>상담 후 결정</option><option>오크</option><option>월넛</option><option>애쉬</option></select></label>
+          <label>나무<select name="wood" id="oWood" aria-describedby="woodNote"><option>상담 후 결정</option><option>애쉬</option><option>오크</option><option>월넛</option></select></label>
+          <div class="guide full" id="shelfGuide" hidden>
+            <p class="wt">오름 선반 치수 재는 법</p>
+            <ul>
+              <li><b>폭</b>선반을 달 벽의 가로 길이. 옆 가구나 창틀까지의 거리도 함께 재 주세요.</li>
+              <li><b>깊이</b>벽에서 앞으로 나와도 괜찮은 길이. 문이 열리는 자리와 지나다니는 길을 확인해 주세요.</li>
+              <li><b>높이</b>바닥에서 가장 높은 디딤판을 두고 싶은 곳까지.</li>
+              <li><b>창턱</b>바닥에서 창턱 윗면까지의 높이와, 창턱이 벽에서 튀어나온 길이.</li>
+              <li><b>걸레받이</b>바닥에서 걸레받이 윗면까지의 높이와 벽에서 튀어나온 두께.</li>
+            </ul>
+            <p class="hint">폭·깊이·높이는 아래 「놓을 자리 크기」 칸에, 창턱·걸레받이와 벽 재질(콘크리트, 석고보드 등)을 알면 요청 내용에 적어 주세요. 실제 상담이라면 적어 주신 치수로 제작 가능 여부와 설치 방법을 확인합니다. 지금은 연습용이라 검토하거나 연락드리지 않습니다.</p>
+          </div>
           <div class="woods full" id="woods">
             <p class="wt">나무 색과 결 비교 <small>(참고)</small></p>
             <ul>
@@ -124,17 +135,6 @@
             <label>깊이<input name="depth" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 40"></label>
             <label>높이<input name="height" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 45"></label>
           </fieldset>
-          <div class="guide full" id="shelfGuide" hidden>
-            <p class="wt">오름 선반 치수 재는 법</p>
-            <ul>
-              <li><b>폭</b>선반을 달 벽의 가로 길이. 옆 가구나 창틀까지의 거리도 함께 재 주세요.</li>
-              <li><b>깊이</b>벽에서 앞으로 나와도 괜찮은 길이. 문이 열리는 자리와 지나다니는 길을 확인해 주세요.</li>
-              <li><b>높이</b>바닥에서 가장 높은 디딤판을 두고 싶은 곳까지.</li>
-              <li><b>창턱</b>바닥에서 창턱 윗면까지의 높이와, 창턱이 벽에서 튀어나온 길이.</li>
-              <li><b>걸레받이</b>바닥에서 걸레받이 윗면까지의 높이와 벽에서 튀어나온 두께.</li>
-            </ul>
-            <p class="hint">폭·깊이·높이는 위 칸에, 창턱·걸레받이와 벽 재질(콘크리트, 석고보드 등)을 알면 요청 내용에 적어 주세요. 적어 주신 치수로 제작 가능 여부와 설치 방법은 상담에서 확인합니다.</p>
-          </div>
           <label>수량<select name="qty"><option>1</option><option>2</option><option>3</option></select></label>
           <label>받는 방법<select name="receive"><option>상담 후 결정</option><option>배송</option><option>방문 수령</option></select></label>
           <label class="full">고양이 이야기 <small>(선택)</small><input name="catNote" maxlength="300" placeholder="예: 3살, 창가에서 자주 잠"></label>
@@ -214,6 +214,6 @@
   <div class="wrap copy"><span>© 2026 BREVÉA · 연습용 홈페이지</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
 
-<a class="mcta" id="mcta" href="#contact">상담 문의</a>
+<a class="mcta off" id="mcta" href="#contact">상담 문의</a>
 </body>
 </html>

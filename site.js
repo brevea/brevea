@@ -87,7 +87,7 @@ if (io) {
     $('mcta').classList.toggle('off', seen.size > 0);
   }, { threshold: 0 });
   ob.observe(document.querySelector('.hero')); ob.observe($('contact')); ob.observe($('order'));
-}
+} else $('mcta').classList.remove('off');
 
 /* 상담 문의 → /api/inquiry (Supabase 저장, 기존과 동일) */
 const form = $('inq'), fields = form.querySelector('fieldset'), formMsg = $('formMsg');
