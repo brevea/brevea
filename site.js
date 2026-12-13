@@ -146,7 +146,8 @@ form.addEventListener('submit', async e => {
     clearErr();
     if (el && el.focus) {
       const e = document.createElement('p'); e.className = 'ferr'; e.id = 'ferr'; e.textContent = t;
-      (el.closest('.dims') || el.closest('label') || el).after(e);
+      const box = el.closest('.dims') || (el.type !== 'checkbox' && el.closest('label'));
+      if (box) box.append(e); else (el.closest('label') || el).after(e);
       el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-errormessage', 'ferr');
       msg.textContent = t; // 화면낭독기용 알림
       el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });

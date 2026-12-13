@@ -164,7 +164,7 @@ form small{font-size:13px;color:var(--mute)}
 #ordMsg{margin-top:16px;font-size:15px;min-height:24px;color:var(--ink)}
 .pb .order{position:absolute;right:24px;bottom:12px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 .pb .order:hover{color:var(--walnut)}
-.ferr{margin-top:6px;font-size:14px;color:#8a2c1b}
+.ferr{grid-column:1/-1;margin-top:6px;font-size:14px;color:#8a2c1b}
 [aria-invalid=true]{border-color:#8a2c1b}
 
 /* 바닥글 */

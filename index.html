@@ -103,7 +103,7 @@
     <p class="badge c"><span>가상 주문 · 결제 없음 · 연습용</span></p>
     <form id="ord" method="post" action="/api/order" autocomplete="off" novalidate><fieldset disabled>
       <div id="ordFill">
-        <p class="stepline"><span class="hp">진행 단계: </span><b aria-current="step">1 주문서 쓰기</b><span>2 확인</span><span>3 접수</span></p>
+        <p class="stepline"><span class="hp">진행 단계: </span><b aria-current="step">1 주문서 쓰기<span class="hp"> (현재 단계)</span></b><span>2 확인</span><span>3 접수</span></p>
         <div class="grid-f">
           <label>가구<select name="product" id="oProduct" required></select></label>
           <label>나무<select name="wood"><option>상담 후 결정</option><option>오크</option><option>월넛</option><option>애쉬</option></select></label>
@@ -124,7 +124,7 @@
         <button type="button" id="toCheck">확인 화면으로</button>
       </div>
       <div id="ordCheck" hidden>
-        <p class="stepline"><span class="hp">진행 단계: </span><span>1 주문서 쓰기</span><b aria-current="step">2 확인</b><span>3 접수</span></p>
+        <p class="stepline"><span class="hp">진행 단계: </span><span>1 주문서 쓰기</span><b aria-current="step">2 확인<span class="hp"> (현재 단계)</span></b><span>3 접수</span></p>
         <h3 class="ftitle" tabindex="-1" id="checkTitle">이대로 가상 주문을 넣을까요?</h3>
         <dl class="summary" id="summary"></dl>
         <p class="note">결제는 없습니다. 금액과 제작 일정은 상담 후 정해집니다.</p>
@@ -132,7 +132,7 @@
       </div>
     </fieldset>
     <div id="ordDone" class="done" hidden>
-      <p class="stepline"><span class="hp">진행 단계: </span><span>1 주문서 쓰기</span><span>2 확인</span><b aria-current="step">3 접수</b></p>
+      <p class="stepline"><span class="hp">진행 단계: </span><span>1 주문서 쓰기</span><span>2 확인</span><b aria-current="step">3 접수<span class="hp"> (현재 단계)</span></b></p>
       <h3 class="ftitle" tabindex="-1" id="doneTitle">가상 주문이 접수되었습니다</h3>
       <p>주문번호 <strong id="orderCode"></strong></p>
       <p class="note">연습용 주문이라 결제·제작·배송은 진행되지 않고, 실제로 검토하거나 연락드리지도 않습니다. (기록상 상태: 미검토)</p>
