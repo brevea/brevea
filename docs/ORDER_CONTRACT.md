@@ -20,16 +20,17 @@
 | catNote | 아니오 | 0~300자 |
 | qty | 아니오 | 1~3 (기본 1) |
 | receive | 아니오 | `배송` `방문 수령` `상담 후 결정`(기본) |
-| name | 예 | 1~60자 (가상 이름) |
+| name | 예 | 1~60자 (가상 이름, 예: 테스트-Codex) |
 | contact | 예 | `@example.com` 으로 끝나는 가상 이메일, 120자 이하 |
 | message | 예 | 1~2000자 |
 | consent | 예 | `true` 만 |
+| (공통) | — | 문자열 칸만 받음. 숫자 칸은 정수 또는 숫자만 있는 글자(1e2·0x64·true 거절). name·message·catNote 에 전화번호나 example.com 이 아닌 메일처럼 보이는 글이 있으면 400 |
 | website | — | 사람에게 보이지 않는 칸. 값이 있으면 거절 |
 
 ## 돌려받는 값
 - `201 {ok:true, orderCode:"T-XXXXXXXX", status:"미검토", test:true, duplicate:false}` 새로 접수
-- `200 {… duplicate:true}` 같은 requestId + 같은 공통 내용(product, qty, message, contact 대소문자 무시, consent)이 이미 접수됨. 새로 만들지 않고 같은 주문번호를 돌려줌
-- `409 {error:"conflict"}` 같은 requestId 인데 공통 내용이 다름. 저장하지 않음. 홈페이지는 이때 새 requestId 를 만들고 다시 누르게 안내
+- `200 {… duplicate:true}` 같은 requestId + 보낸 모든 칸이 같은 주문(연락처만 대소문자 무시)이 이미 접수됨. 새로 만들지 않고 같은 주문번호를 돌려줌
+- `409 {error:"conflict"}` 같은 requestId 인데 한 칸이라도 다름(선택 칸 포함). 저장하지 않음. 홈페이지는 이때 새 requestId 를 만들고 다시 누르게 안내
 - `400 {error:"<필드 이름>"}` 잘못된 첫 칸 (`body` `spam` 포함)
 - `403 origin` · `405 method` · `415 type` · `502 save` 저장 실패 · `503 config` 환경변수 없음
 

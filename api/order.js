@@ -6,14 +6,20 @@ const RECEIVES = ['배송', '방문 수령', '상담 후 결정'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const TEST_MAIL = /^[a-z0-9._%+-]+@example\.com$/i;
 
+// 자유 글 칸에 실제 연락처(전화번호, example.com 이 아닌 메일)처럼 보이는 것이 있으면 받지 않는다.
+const REAL = /[a-z0-9._%+-]+@(?!example\.com\b)[a-z0-9.-]+\.[a-z]{2,}|\d{2,4}[\s.-]?\d{3,4}[\s.-]?\d{4}/i;
 const text = (v, min, max) => {
-  const s = typeof v === 'string' ? v.trim() : '';
-  return s.length >= min && s.length <= max ? s : undefined;
+  if (typeof v !== 'string') return undefined;
+  const s = v.trim();
+  return s.length >= min && s.length <= max && !REAL.test(s) ? s : undefined;
 };
+const optText = (v, max) => (v === undefined || v === null || v === '') ? null : (text(v, 0, max) ?? undefined);
+// 숫자는 정수 또는 숫자만 있는 글자만 받는다 (1e2, 0x64, true 등은 거절).
+const int = v => (typeof v === 'number' && Number.isInteger(v)) ? v : (typeof v === 'string' && /^\d{1,4}$/.test(v.trim()) ? Number(v.trim()) : NaN);
 const size = v => {
   if (v === undefined || v === null || v === '') return null;
-  const n = Number(v);
-  return Number.isInteger(n) && n >= 10 && n <= 400 ? n : undefined;
+  const n = int(v);
+  return n >= 10 && n <= 400 ? n : undefined;
 };
 const orderCode = id => 'T-' + id.slice(0, 8).toUpperCase();
 
@@ -42,11 +48,11 @@ module.exports = async (req, res) => {
     width_cm: size(b.width),
     depth_cm: size(b.depth),
     height_cm: size(b.height),
-    cat_note: b.catNote === undefined || b.catNote === '' ? null : (text(b.catNote, 0, 300) ?? undefined),
-    qty: b.qty === undefined || b.qty === '' ? 1 : ([1, 2, 3].includes(Number(b.qty)) ? Number(b.qty) : undefined),
+    cat_note: optText(b.catNote, 300),
+    qty: b.qty === undefined || b.qty === '' ? 1 : ([1, 2, 3].includes(int(b.qty)) ? int(b.qty) : undefined),
     receive: b.receive === undefined || b.receive === '' ? '상담 후 결정' : (RECEIVES.includes(b.receive) ? b.receive : undefined),
     name: text(b.name, 1, 60),
-    contact: (() => { const c = text(b.contact, 3, 120); return c && TEST_MAIL.test(c) ? c : undefined; })(),
+    contact: (() => { const c = typeof b.contact === 'string' ? b.contact.trim() : ''; return c.length <= 120 && TEST_MAIL.test(c) ? c : undefined; })(),
     message: text(b.message, 1, 2000),
     consent: b.consent === true ? true : undefined
   };

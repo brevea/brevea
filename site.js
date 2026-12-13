@@ -50,7 +50,7 @@ plans.forEach(([en, title, desc, path], i) => {
     if (!$('ordDone').hidden) $('ord').reset();
     $('ordFill').hidden = false; $('ordCheck').hidden = $('ordDone').hidden = true; $('ordMsg').textContent = '';
     $('oProduct').value = title;
-    $('order').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('oProduct').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     $('oProduct').focus({ preventScroll: true });
   });
   $('banners').append(s);
@@ -140,12 +140,27 @@ form.addEventListener('submit', async e => {
   let sending = false;
   box.disabled = false; $('ordJs').hidden = true;
 
-  const tell = (t, el) => { msg.textContent = t; (el || msg).focus({ preventScroll: true }); (el || msg).scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  // 오류는 해당 칸 바로 아래에 적고(화면 안에 보이도록) 칸에 초점을 둔다. 칸이 없으면 아래 안내 줄에 적는다.
+  const clearErr = () => { f.querySelectorAll('.ferr').forEach(e => e.remove()); f.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-errormessage'); }); };
+  const tell = (t, el) => {
+    clearErr();
+    if (el && el.focus) {
+      const e = document.createElement('p'); e.className = 'ferr'; e.id = 'ferr'; e.textContent = t;
+      (el.closest('.dims') || el.closest('label') || el).after(e);
+      el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-errormessage', 'ferr');
+      msg.textContent = t; // 화면낭독기용 알림
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
+      return;
+    }
+    msg.textContent = t; msg.focus({ preventScroll: true }); msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
   const show = (part, focusEl) => {
     fill.hidden = part !== fill; check.hidden = part !== check; done.hidden = part !== done;
     if (focusEl) { focusEl.focus({ preventScroll: true }); f.scrollIntoView({ block: 'start' }); }
   };
   const MAIL = /^[a-z0-9._%+-]+@example\.com$/i;
+  const TOPIC = { width: '폭은', depth: '깊이는', height: '높이는' };
+  const REAL = /[a-z0-9._%+-]+@(?!example\.com\b)[a-z0-9.-]+\.[a-z]{2,}|\d{2,4}[\s.-]?\d{3,4}[\s.-]?\d{4}/i;
   const FIELD = { product: '가구', wood: '나무', width: '폭', depth: '깊이', height: '높이', catNote: '고양이 이야기', qty: '수량', receive: '받는 방법', name: '이름', contact: '가상 이메일', message: '요청 내용', consent: '동의', requestId: '주문 번호' };
 
   function read() {
@@ -159,27 +174,30 @@ form.addEventListener('submit', async e => {
     if (!MAIL.test(d.contact)) return ['가상 이메일은 @example.com 으로 끝나야 합니다. 예: test@example.com', 'contact'];
     if (!d.message) return ['요청 내용을 입력해 주세요.', 'message'];
     for (const k of ['width', 'depth', 'height']) {
-      if (d[k] && !(/^\d+$/.test(d[k]) && +d[k] >= 10 && +d[k] <= 400)) return [FIELD[k] + '은 10~400 사이의 숫자(cm)로 적거나 비워 두세요.', k];
+      if (d[k] && !(/^\d+$/.test(d[k]) && +d[k] >= 10 && +d[k] <= 400)) return [TOPIC[k] + ' 10~400 사이의 숫자(cm)로 적거나 비워 두세요.', k];
     }
+    for (const k of ['name', 'catNote', 'message']) if (REAL.test(d[k] || '')) return [FIELD[k] + '에 전화번호나 실제 메일 주소처럼 보이는 내용이 있습니다. 지워 주세요.', k];
     if (!d.consent) return ['저장 동의에 체크해 주세요.', 'consent'];
   }
-  $('toCheck').addEventListener('click', () => {
+  const toCheck = () => {
     const d = read(), p = problem(d);
     if (p) { tell(p[0], f.elements[p[1]]); return; }
-    msg.textContent = '';
+    msg.textContent = ''; clearErr();
     const size = ['width', 'depth', 'height'].map(k => d[k] ? FIELD[k] + ' ' + d[k] + 'cm' : '').filter(Boolean).join(' · ') || '상담 때 재기';
     const rows = [['가구', d.product], ['나무', d.wood], ['자리 크기', size], ['수량', d.qty + '개'], ['받는 방법', d.receive],
       ['고양이 이야기', d.catNote || '—'], ['이름', d.name], ['가상 이메일', d.contact], ['요청 내용', d.message], ['결제', '없음 (가상 주문)']];
     const dl = $('summary'); dl.textContent = '';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
     show(check, $('checkTitle'));
-  });
-  $('backBtn').addEventListener('click', () => { msg.textContent = ''; show(fill, f.elements.product); });
-  $('newOrder').addEventListener('click', () => { f.reset(); msg.textContent = ''; show(fill, f.elements.product); });
+  };
+  $('toCheck').addEventListener('click', toCheck);
+  $('backBtn').addEventListener('click', () => { msg.textContent = ''; clearErr(); show(fill, f.elements.product); });
+  $('newOrder').addEventListener('click', () => { f.reset(); msg.textContent = ''; clearErr(); show(fill, f.elements.product); });
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    if (sending || check.hidden) return;
+    if (sending) return;
+    if (check.hidden) { if (!fill.hidden) toCheck(); return; } // 주문서에서 Enter → 확인 화면으로
     const d = read(), p = problem(d);
     if (p) { show(fill); tell(p[0], f.elements[p[1]]); return; }
     const body = { requestId: rid, product: d.product, wood: d.wood, width: d.width, depth: d.depth, height: d.height,
@@ -197,7 +215,7 @@ form.addEventListener('submit', async e => {
       if (res.status === 409) {
         // 같은 주문번호로 다른 내용이 이미 접수됨 (앞서 보낸 것이 접수됐을 수 있음). 새 번호로 바꿔 다시 보낼 수 있게 한다.
         rid = newId(); try { sessionStorage.setItem(KEY, rid); } catch {}
-        tell('앞서 보낸 가상 주문이 이미 접수되어 있어 바뀐 내용을 같은 번호로 넣을 수 없습니다. 바뀐 내용으로 새로 넣으려면 「가상 주문 넣기」를 한 번 더 눌러 주세요.');
+        tell('앞서 보낸 가상 주문이 이미 접수되어 있어(바뀌기 전 내용) 바뀐 내용을 같은 번호로 넣을 수 없습니다. 바뀐 내용을 새 주문으로 따로 넣으려면 「가상 주문 넣기」를 한 번 더 눌러 주세요.');
         return;
       }
       const out = await res.json().catch(() => ({}));
@@ -207,7 +225,7 @@ form.addEventListener('submit', async e => {
       f.reset(); msg.textContent = '';
       show(done, $('doneTitle'));
     } catch {
-      tell('보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 「가상 주문 넣기」를 다시 눌러 주세요. 다시 눌러도 주문은 한 번만 접수됩니다.');
+      tell('보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 「가상 주문 넣기」를 다시 눌러 주세요. 내용을 바꾸지 않고 다시 누르면 주문은 한 번만 접수됩니다.');
     } finally { sending = false; box.disabled = false; }
   });
 })();
