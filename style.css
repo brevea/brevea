@@ -134,6 +134,39 @@ fieldset[disabled] button{cursor:default}
 .jsnote{margin-top:12px;font-size:15px;color:var(--ink)}
 #formMsg{margin-top:16px;font-size:15px;min-height:24px;color:var(--ink)}
 
+/* 가상 주문 */
+.badge{margin-top:18px}
+.badge span{display:inline-block;font-size:13px;color:var(--ink);border:1px solid var(--ink);padding:1px 12px}
+.inl{text-decoration:underline;text-underline-offset:4px}
+.inl:hover{color:var(--walnut)}
+.stepline{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px}
+.stepline b{font-weight:400;color:var(--ink);border-bottom:2px solid var(--ink);margin-bottom:-12px;padding-bottom:9px}
+.grid-f{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid-f .full,.grid-f .dims{grid-column:1/-1}
+#ord fieldset.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0}
+.dims legend{font-size:14px;color:var(--ink);margin-bottom:2px}
+form small{font-size:13px;color:var(--mute)}
+.hint{display:block;margin-top:6px}
+#ordFill .agree{margin-top:22px}
+#ordFill > button,.acts button,.done button{margin-top:22px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.06em;padding:16px 36px;transition:background .2s}
+#ordFill > button:hover,.acts button:hover{background:var(--walnut)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#ord button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+#ord button.ghost:hover{background:var(--ink);color:#fff}
+.ftitle{font-size:22px;margin-bottom:16px}
+.summary{display:grid;grid-template-columns:8em 1fr;border-top:1px solid var(--line)}
+.summary dt,.summary dd{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.summary dt{color:var(--mute)}
+.summary dd{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.note{margin-top:14px;font-size:15px;color:var(--mute)}
+.done{border:1px solid var(--line);background:#fff;padding:28px}
+.done strong{font:400 22px var(--en);letter-spacing:.08em;color:var(--ink)}
+#ordMsg{margin-top:16px;font-size:15px;min-height:24px;color:var(--ink)}
+.pb .order{position:absolute;right:24px;bottom:12px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.pb .order:hover{color:var(--walnut)}
+.ferr{grid-column:1/-1;margin-top:6px;font-size:14px;color:#8a2c1b}
+[aria-invalid=true]{border-color:#8a2c1b}
+
 /* 바닥글 */
 .foot{background:var(--foot);color:var(--foot-text);padding:90px 0 60px;font-size:15px}
 .cols{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:60px}
@@ -177,7 +210,10 @@ fieldset[disabled] button{cursor:default}
   .pb svg{margin-top:36px}
   .pb .state{left:16px;top:16px;bottom:auto;font-size:13px}
   .sec{padding:84px 0}
-  .steps,.grid3,.grid2,.cols,.row2{grid-template-columns:1fr}
+  .steps,.grid3,.grid2,.cols,.row2,.grid-f{grid-template-columns:1fr}
+  .summary{grid-template-columns:6.5em 1fr}
+  .pb .order{position:static;margin-top:28px}
+  .done{padding:22px}
   .grid2{gap:28px}
   .cols{gap:40px}
   .mcta{display:block}
