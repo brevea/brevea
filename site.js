@@ -232,3 +232,15 @@ form.addEventListener('submit', async e => {
     } finally { sending = false; box.disabled = false; }
   });
 })();
+
+/* 나무 비교에서 고른 나무 표시, 오름 선반일 때만 치수 안내 */
+(() => {
+  const wood = $('oWood'), prod = $('oProduct'), guide = $('shelfGuide');
+  const syncWood = () => $('woods').querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.wood === wood.value));
+  const syncGuide = () => { guide.hidden = prod.value !== '오름 선반'; };
+  wood.addEventListener('change', syncWood); prod.addEventListener('change', syncGuide);
+  $('ord').addEventListener('reset', () => setTimeout(() => { syncWood(); syncGuide(); }));
+  // 구상안 단추가 값을 바꿀 때도 반영
+  document.querySelectorAll('.pb .order').forEach(a => a.addEventListener('click', () => setTimeout(syncGuide)));
+  syncWood(); syncGuide();
+})();

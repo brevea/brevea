@@ -135,6 +135,28 @@ fieldset[disabled] button{cursor:default}
 #formMsg{margin-top:16px;font-size:15px;min-height:24px;color:var(--ink)}
 
 /* 가상 주문 */
+.paths{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.path{display:flex;flex-direction:column;justify-content:center;min-height:56px;max-width:300px;padding:12px 22px;background:#fffaf1;color:var(--ink);transition:background .2s,color .2s}
+.path b{font-weight:400;font-size:16px;letter-spacing:.04em}
+.path span{font-size:13px;line-height:1.5;margin-top:2px;color:var(--text)}
+.path:hover{background:var(--ink);color:#fff}.path:hover span{color:#e9e2d6}
+.path.line{background:rgba(35,22,12,.25);color:#fffaf1;border:1px solid rgba(255,250,241,.8)}
+.path.line span{color:#fffaf1}
+.path.line:hover{background:#fffaf1;color:var(--ink)}.path.line:hover span{color:var(--text)}
+.woods,.guide{border:1px solid var(--line);background:#fff;padding:16px 18px}
+.wt{font-size:14px;color:var(--ink)}
+.woods ul,.guide ul{list-style:none;margin-top:8px}
+.woods li{display:grid;grid-template-columns:28px 3.5em 1fr;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.woods li b,.guide li b{font-weight:400;color:var(--ink)}
+.woods li.on b{text-decoration:underline;text-underline-offset:4px}
+.sw{width:28px;height:28px;border:1px solid rgba(0,0,0,.15);background-size:100% 100%}
+.sw.ash{background:repeating-linear-gradient(90deg,#e8dcc4 0 5px,#dccdb0 5px 7px)}
+.sw.oak{background:repeating-linear-gradient(90deg,#c9a274 0 4px,#b48a5c 4px 6px)}
+.sw.walnut{background:repeating-linear-gradient(90deg,#6a4b36 0 5px,#56392a 5px 7px)}
+.guide li{padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.guide li:last-child{border-bottom:0}
+.guide li b{display:inline-block;min-width:5em}
+
 .badge{margin-top:18px}
 .badge span{display:inline-block;font-size:13px;color:var(--ink);border:1px solid var(--ink);padding:1px 12px}
 .inl{text-decoration:underline;text-underline-offset:4px}
@@ -203,6 +225,9 @@ form small{font-size:13px;color:var(--mute)}
   .hero-sub{font-size:15px;margin-top:12px}
   .hero-sub br{display:none}
   .hero-cta{margin-top:20px}
+  .paths{margin-top:18px;gap:8px}
+  .path{max-width:none;flex:1 1 100%;padding:10px 16px;min-height:52px}
+  .path span{font-size:12.5px}
   .btn{min-height:46px;padding:0 20px}
   .intro{padding:96px 22px 88px}
   .intro h2{font-size:19px}.intro p{font-size:17px}
@@ -225,5 +250,7 @@ form small{font-size:13px;color:var(--mute)}
   .hero-copy .en,.hero-sub{display:none}
   .hero h1{font-size:24px;margin-top:0}
   .hero-cta{margin-top:10px}
+  .tag{top:8px;bottom:auto}
+  .paths{margin-top:10px;flex-wrap:nowrap}.path{flex:1 1 50%;min-height:44px;padding:6px 12px}.path span{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
