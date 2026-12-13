@@ -205,7 +205,9 @@ form.addEventListener('submit', async e => {
       catNote: d.catNote, qty: d.qty, receive: d.receive, name: d.name, contact: d.contact, message: d.message, consent: true, website: d.website };
     sending = true; box.disabled = true; msg.textContent = '가상 주문을 보내는 중입니다.';
     try {
-      const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      // 응답이 15초 안에 없으면 끊고 다시 누를 수 있게 한다 (같은 requestId 로 다시 보내므로 중복 접수 없음).
+      const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
       if (res.status === 400) {
         const err = (await res.json().catch(() => ({}))).error;
         show(fill);
