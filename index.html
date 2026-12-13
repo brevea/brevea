@@ -34,6 +34,7 @@
     <a href="#collection">Furniture<span>가구 구상</span></a>
     <a href="#story">Story<span>브레베아 이야기</span></a>
     <a href="#guide">Guide<span>주문 안내</span></a>
+    <a href="#order">Test order<span>가상 주문</span></a>
     <a href="#records">Works<span>만든 가구 기록</span></a>
     <a href="#journal">Journal<span>작업 일지</span></a>
     <a href="#contact">Contact<span>상담 문의</span></a>
@@ -81,7 +82,7 @@
   <div class="wrap">
     <p class="en">ORDER GUIDE</p>
     <h2 id="guide-title">주문 안내</h2>
-    <p class="lead">상담 전에 아래 세 가지를 준비해 주시면 이야기가 빨라집니다.</p>
+    <p class="lead">상담 전에 아래 세 가지를 준비해 주시면 이야기가 빨라집니다. 주문 과정을 먼저 해 보고 싶다면 <a class="inl" href="#order">가상 주문</a>을 써 보세요.</p>
     <ol class="steps">
       <li><span class="n">STEP 01</span><b>자리 재기</b>가구를 놓을 곳의 폭과 깊이, 창턱 높이를 재 주세요.</li>
       <li><span class="n">STEP 02</span><b>고양이 이야기</b>고양이의 나이와 즐겨 머무는 곳을 적어 주세요.</li>
@@ -91,6 +92,53 @@
       <details><summary>사진과 같은 가구를 구매할 수 있나요?</summary><p>첫 화면은 아이디어를 보여 드리는 이미지입니다. 현재 판매 중인 완제품이나 납품 사진이 아닙니다.</p></details>
       <details><summary>가격과 제작 기간은 어떻게 정해지나요?</summary><p>크기, 목재, 마감과 설치 조건에 따라 달라집니다. 제작 가능 여부를 확인한 다음 금액과 일정을 정합니다.</p></details>
     </div>
+  </div>
+</section>
+
+<section id="order" class="sec" aria-labelledby="order-title">
+  <div class="wrap">
+    <p class="en c">TEST ORDER</p>
+    <h2 id="order-title" class="c">가상 주문</h2>
+    <p class="sub c">결제 없이 주문 과정을 미리 해 보는 연습 주문입니다.<br>실제 제작·배송·결제는 되지 않고, 금액과 일정은 상담 후 정해집니다.</p>
+    <p class="badge c"><span>가상 주문 · 결제 없음 · 연습용</span></p>
+    <form id="ord" method="post" action="/api/order" autocomplete="off" novalidate><fieldset disabled>
+      <div id="ordFill">
+        <p class="stepline" aria-hidden="true"><b>1 주문서 쓰기</b><span>2 확인</span><span>3 접수</span></p>
+        <div class="grid-f">
+          <label>가구<select name="product" id="oProduct" required></select></label>
+          <label>나무<select name="wood"><option>상담 후 결정</option><option>오크</option><option>월넛</option><option>애쉬</option></select></label>
+          <fieldset class="dims"><legend>놓을 자리 크기 <small>(cm, 모르면 비워 두세요)</small></legend>
+            <label>폭<input name="width" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 120"></label>
+            <label>깊이<input name="depth" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 40"></label>
+            <label>높이<input name="height" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 45"></label>
+          </fieldset>
+          <label>수량<select name="qty"><option>1</option><option>2</option><option>3</option></select></label>
+          <label>받는 방법<select name="receive"><option>상담 후 결정</option><option>배송</option><option>방문 수령</option></select></label>
+          <label class="full">고양이 이야기 <small>(선택)</small><input name="catNote" maxlength="300" placeholder="예: 3살, 창가에서 자주 잠"></label>
+          <label>이름<input name="name" required maxlength="60" placeholder="예: 테스트-홍길동"></label>
+          <label>가상 이메일<input name="contact" type="email" required maxlength="120" placeholder="예: test@example.com" aria-describedby="mailHint"><small id="mailHint" class="hint">실제 연락처 대신 @example.com 으로 끝나는 가상 주소만 받습니다.</small></label>
+          <label class="full">요청 내용<textarea name="message" required maxlength="2000" rows="4" placeholder="원하는 쓰임, 크기, 마감 등을 적어 주세요."></textarea></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1"></label></div>
+        <label class="agree"><input type="checkbox" name="consent">적은 내용이 연습용 주문 기록으로 저장되는 것에 동의합니다. 실제 개인정보는 넣지 않았습니다.</label>
+        <button type="button" id="toCheck">확인 화면으로</button>
+      </div>
+      <div id="ordCheck" hidden>
+        <p class="stepline" aria-hidden="true"><span>1 주문서 쓰기</span><b>2 확인</b><span>3 접수</span></p>
+        <h3 class="ftitle" tabindex="-1" id="checkTitle">이대로 가상 주문을 넣을까요?</h3>
+        <dl class="summary" id="summary"></dl>
+        <p class="note">결제는 없습니다. 금액과 제작 일정은 상담 후 정해집니다.</p>
+        <div class="acts"><button type="submit" id="placeBtn">가상 주문 넣기</button><button type="button" class="ghost" id="backBtn">고치기</button></div>
+      </div>
+    </fieldset>
+    <div id="ordDone" class="done" hidden>
+      <p class="stepline" aria-hidden="true"><span>1 주문서 쓰기</span><span>2 확인</span><b>3 접수</b></p>
+      <h3 class="ftitle" tabindex="-1" id="doneTitle">가상 주문이 접수되었습니다</h3>
+      <p>주문번호 <strong id="orderCode"></strong></p>
+      <p class="note">연습용 주문이라 결제·제작·배송은 진행되지 않습니다. 상태: 미검토</p>
+      <button type="button" class="ghost" id="newOrder">새 가상 주문 쓰기</button>
+    </div>
+    <p id="ordMsg" role="status" tabindex="-1"></p><p class="jsnote" id="ordJs">주문서를 불러오는 중입니다. 이 문구가 계속 보이면 페이지를 새로고침하거나 브라우저의 자바스크립트를 켜 주세요.</p></form>
   </div>
 </section>
 
@@ -137,7 +185,7 @@
 <footer class="foot">
   <div class="wrap cols">
     <div><p class="fh">BREVÉA</p><p>고양이의 하루를 먼저 생각하고, 사람의 집에도 조용히 어울리는 나무 가구를 구상합니다.</p></div>
-    <nav aria-label="바닥글"><a href="#collection">가구 구상</a><a href="#story">브레베아 이야기</a><a href="#guide">주문 안내</a><a href="#records">만든 가구 기록</a><a href="#journal">작업 일지</a></nav>
+    <nav aria-label="바닥글"><a href="#collection">가구 구상</a><a href="#story">브레베아 이야기</a><a href="#guide">주문 안내</a><a href="#order">가상 주문</a><a href="#records">만든 가구 기록</a><a href="#journal">작업 일지</a></nav>
     <div><p class="fh">CONTACT</p><p>함께 사는 고양이 이야기를 들려주세요.</p><a class="cta" href="#contact">상담 문의하기</a></div>
   </div>
   <div class="wrap copy"><span>© 2026 BREVÉA · 연습용 홈페이지</span><a href="#top">맨 위로 ↑</a></div>
