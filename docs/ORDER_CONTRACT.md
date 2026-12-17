@@ -1,4 +1,4 @@
-# 가상 주문 계약 v1.1 (홈페이지 → 접수)
+# 가상 주문 계약 v1.2 (홈페이지 → 접수, 대표 읽기)
 
 담당 경계: Claude = 홈페이지 주문서와 `/api/order`, Supabase `test_orders`. Codex = 로컬 작업대 접수·검수와 가상 송신기. 서로 상대 코드는 고치지 않고 이 문서의 인터페이스만 확인합니다.
 
@@ -44,8 +44,15 @@ orderCode = `T-` + requestId 앞 8자(대문자).
 - 2026-12-13 익명 역할로 SQL 시험(모두 되돌림, 남은 행 0): 첫 접수 created, 같은 내용 재전송 duplicate(같은 번호), 다른 내용 conflict, gmail 주소·동의 없음 차단(23514), 표 직접 넣기·읽기 차단(42501).
 - 알려진 한계: requestId 를 아는 사람은 그 번호가 이미 있는지와 공통 내용이 같은지(예/아니오)를 알 수 있음. UUID v4 라 추측은 사실상 어렵고, 가상 자료만 저장함.
 
+## 읽기 (v1.2, 2026-12-13 대표 승인 기획안 v1)
+- 누가: Supabase Auth 사용자 **1명(대표 계정)** 만. 새 가입은 대시보드에서 끔. 익명(anon)·다른 로그인 사용자는 0건.
+- 무엇을: `authenticated` 역할에 **열 단위** SELECT(order_code, product, wood, width_cm, depth_cm, height_cm, qty, receive, name, contact, message, cat_note, status, received_at, is_test) + RLS 정책 `owner reads test orders`(`(select auth.uid()) = <대표 uid>`). id·request_id·consent 는 읽기 권한 없음. 넣기·고치기·지우기 권한 없음.
+- 어디서: 웹 작업대(brevea/brevea-worktable) 문의함의 「가상 주문」 칸(test-orders.js). 공개(publishable) 키 + 대표 로그인 토큰(탭의 sessionStorage, 비밀번호 저장 안 함). `is_test=eq.true` 만 조회.
+- 작업대 기능 동결 합의의 예외로 대표가 승인함. BREVÉA OS(brevea-os, Codex)는 연결하지 않음. 필드 계약(v1.1 보내는 값·돌려받는 값)은 그대로.
+- 되돌리기: `drop policy "owner reads test orders" on public.test_orders; revoke select on public.test_orders from authenticated;` + 작업대 커밋 되돌리기.
+
 ## 아직 하지 않는 것
-- 이 표를 작업대가 읽는 연결: 서버 권한 분리와 대표 승인 전까지 만들지 않음. Codex 가상 송신기는 위 JSON 모양으로 로컬 작업대에 보내면 됨.
+- 이 표를 BREVÉA OS(로컬 작업대)가 읽는 연결, 실제 문의(inquiries) 연결. Codex 가상 송신기는 위 JSON 모양으로 로컬 작업대에 보내면 됨.
 - 가격, 결제, 메일 발송, 실제 고객 정보.
 
 ## 되돌리기
