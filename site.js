@@ -87,7 +87,7 @@ if (io) {
     $('mcta').classList.toggle('off', seen.size > 0);
   }, { threshold: 0 });
   ob.observe(document.querySelector('.hero')); ob.observe($('contact')); ob.observe($('order'));
-}
+} else $('mcta').classList.remove('off');
 
 /* 상담 문의 → /api/inquiry (Supabase 저장, 기존과 동일) */
 const form = $('inq'), fields = form.querySelector('fieldset'), formMsg = $('formMsg');
@@ -231,4 +231,16 @@ form.addEventListener('submit', async e => {
       tell('보내지 못했습니다. 입력한 내용은 그대로 있으니 잠시 뒤 「가상 주문 넣기」를 다시 눌러 주세요. 내용을 바꾸지 않고 다시 누르면 주문은 한 번만 접수됩니다.');
     } finally { sending = false; box.disabled = false; }
   });
+})();
+
+/* 나무 비교에서 고른 나무 표시, 오름 선반일 때만 치수 안내 */
+(() => {
+  const wood = $('oWood'), prod = $('oProduct'), guide = $('shelfGuide');
+  const syncWood = () => $('woods').querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.wood === wood.value));
+  const syncGuide = () => { guide.hidden = prod.value !== '오름 선반'; };
+  wood.addEventListener('change', syncWood); prod.addEventListener('change', syncGuide);
+  $('ord').addEventListener('reset', () => setTimeout(() => { syncWood(); syncGuide(); }));
+  // 구상안 단추가 값을 바꿀 때도 반영
+  document.querySelectorAll('.pb .order').forEach(a => a.addEventListener('click', () => setTimeout(syncGuide)));
+  syncWood(); syncGuide();
 })();

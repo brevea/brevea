@@ -49,7 +49,10 @@
     <p class="en">BREVÉA · WOOD STUDIO</p>
     <h1 id="hero-title">고양이와 사람이<br>함께 쓰는 나무 가구</h1>
     <p class="hero-sub">고양이의 하루를 먼저 생각하고, 사람의 집에도 조용히 어울리도록. <br>놓을 자리와 고양이 이야기를 듣고 한 점씩 구상합니다.</p>
-    <div class="hero-cta"><a class="btn" href="#contact">상담 문의하기</a><a class="btn line" href="#collection">가구 구상 보기</a></div>
+    <div class="paths">
+      <a class="path" href="#order"><b>가상 주문 체험</b><span>연습용 · 결제 없음. 가구를 골라 주문 과정을 미리 해 봅니다.</span></a>
+      <a class="path line" href="#contact"><b>상담 문의</b><span>연습용 · 가상의 내용으로 가구와 공간 이야기를 남겨 주세요.</span></a>
+    </div>
   </div>
   <span class="tag">AI로 제작한 가구 콘셉트 이미지</span>
 </section>
@@ -106,7 +109,27 @@
         <p class="stepline"><span class="hp">진행 단계: </span><b aria-current="step">1 주문서 쓰기<span class="hp"> (현재 단계)</span></b><span>2 확인</span><span>3 접수</span></p>
         <div class="grid-f">
           <label>가구<select name="product" id="oProduct" required></select></label>
-          <label>나무<select name="wood"><option>상담 후 결정</option><option>오크</option><option>월넛</option><option>애쉬</option></select></label>
+          <label>나무<select name="wood" id="oWood" aria-describedby="woodNote"><option>상담 후 결정</option><option>애쉬</option><option>오크</option><option>월넛</option></select></label>
+          <div class="guide full" id="shelfGuide" hidden>
+            <p class="wt">오름 선반 치수 재는 법</p>
+            <ul>
+              <li><b>폭</b>선반을 달 벽의 가로 길이. 옆 가구나 창틀까지의 거리도 함께 재 주세요.</li>
+              <li><b>깊이</b>벽에서 앞으로 나와도 괜찮은 길이. 문이 열리는 자리와 지나다니는 길을 확인해 주세요.</li>
+              <li><b>높이</b>바닥에서 가장 높은 디딤판을 두고 싶은 곳까지.</li>
+              <li><b>창턱</b>바닥에서 창턱 윗면까지의 높이와, 창턱이 벽에서 튀어나온 길이.</li>
+              <li><b>걸레받이</b>바닥에서 걸레받이 윗면까지의 높이와 벽에서 튀어나온 두께.</li>
+            </ul>
+            <p class="hint">폭·깊이·높이는 아래 「놓을 자리 크기」 칸에, 창턱·걸레받이와 벽 재질(콘크리트, 석고보드 등)을 알면 요청 내용에 적어 주세요. 실제 상담이라면 적어 주신 치수로 제작 가능 여부와 설치 방법을 확인합니다. 지금은 연습용이라 검토하거나 연락드리지 않습니다.</p>
+          </div>
+          <div class="woods full" id="woods">
+            <p class="wt">나무 색과 결 비교 <small>(참고)</small></p>
+            <ul>
+              <li data-wood="애쉬"><i class="sw ash" aria-hidden="true"></i><b>애쉬</b><span>밝은 미색, 결이 곧고 뚜렷함</span></li>
+              <li data-wood="오크"><i class="sw oak" aria-hidden="true"></i><b>오크</b><span>중간 밝기의 갈색, 굵고 힘 있는 결</span></li>
+              <li data-wood="월넛"><i class="sw walnut" aria-hidden="true"></i><b>월넛</b><span>짙은 갈색, 차분하고 부드러운 결</span></li>
+            </ul>
+            <p class="hint" id="woodNote">화면의 색은 이해를 돕기 위한 참고용이며 실제 나무와 다릅니다. 같은 나무도 판재와 마감에 따라 색과 결이 달라집니다.</p>
+          </div>
           <fieldset class="dims"><legend>놓을 자리 크기 <small>(cm, 모르면 비워 두세요)</small></legend>
             <label>폭<input name="width" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 120"></label>
             <label>깊이<input name="depth" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="예: 40"></label>
@@ -191,6 +214,6 @@
   <div class="wrap copy"><span>© 2026 BREVÉA · 연습용 홈페이지</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
 
-<a class="mcta" id="mcta" href="#contact">상담 문의</a>
+<a class="mcta off" id="mcta" href="#contact">상담 문의</a>
 </body>
 </html>
